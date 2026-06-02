@@ -11,11 +11,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import android.widget.Toast
 
 class AdminActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val role = intent.getStringExtra("role") ?: ""
+
+        if (role != "admin") {
+            finish()
+
+            Toast.makeText(
+                this,
+                "Acesso negado",
+                Toast.LENGTH_SHORT
+            ).show()
+
+        }
+
 
         setContent {
             AdminScreen()
